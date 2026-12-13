@@ -1,0 +1,65 @@
+name: Build Corne QMK
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      converter:
+        description: QMK controller pin mapping (verify before flashing)
+        type: choice
+        default: rp2040_ce
+        options:
+          - rp2040_ce
+          - elite_pi
+          - kb2040
+          - sparkfun_pm2040
+          - helios
+          - liatris
+          - blok
+
+env:
+  CONVERTER: ${{ inputs.converter || 'rp2040_ce' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out keymap
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Check out QMK firmware
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: qmk/qmk_firmware
+          ref: '0.31.0'
+          path: firmware
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install ARM build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib python3-venv
+          python3 -m venv "$RUNNER_TEMP/qmk"
+          "$RUNNER_TEMP/qmk/bin/pip" install 'qmk==1.1.8' -r firmware/requirements.txt
+          echo "$RUNNER_TEMP/qmk/bin" >> "$GITHUB_PATH"
+
+      - name: Build Corne rev1 for RP2040
+        run: |
+          install -D -m 644 -t firmware/keyboards/crkbd/keymaps/ivan keymap.c config.h rules.mk
+          cd firmware
+          qmk compile -kb crkbd/rev1 -km ivan -e CONVERT_TO="$CONVERTER"
+
+      - name: Save firmware
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: corne-rev1-${{ env.CONVERTER }}
+          path: firmware/crkbd_rev1_ivan*.uf2
+          if-no-files-found: error
+          retention-days: 14
