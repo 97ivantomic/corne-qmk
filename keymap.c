@@ -94,6 +94,10 @@ bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
 }
 
 uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_keycode) {
+    // Shift mod-taps use a shorter window than the other mod-taps.
+    if ((keycode == S_F || keycode == S_J) && is_flow_tap_key(prev_keycode)) {
+        return 100;
+    }
     if ((home_mod(keycode) || keycode == H_TAB) && is_flow_tap_key(prev_keycode))
         return FLOW_TAP_TERM;
     return 0;
