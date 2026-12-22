@@ -105,6 +105,10 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_
 
 // Corne rev1 uses four matrix rows per half. Thumbs work with either hand.
 bool get_chordal_hold(uint16_t keycode, keyrecord_t *record, uint16_t other_keycode, keyrecord_t *other_record) {
+    // Space and Enter are the same on every layer, so pressing one settles a layer key as its tap.
+    if (keycode == S_MIN || keycode == N_EQL) {
+        return other_keycode != KC_SPC && other_keycode != KC_ENT;
+    }
     if (!home_mod(keycode)) return true;
     const uint8_t rows = MATRIX_ROWS / 2;
     const uint8_t other = other_record->event.key.row;
