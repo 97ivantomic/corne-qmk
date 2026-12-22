@@ -74,8 +74,7 @@ static bool home_mod(uint16_t keycode) {
 
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
-        case A_DEL: return 100;
-        case C_ESC: case S_MIN: case N_EQL: return 200;
+        case C_ESC: case S_MIN: case N_EQL: case A_DEL: return 200;
         default: return TAPPING_TERM;
     }
 }
