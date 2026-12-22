@@ -90,7 +90,7 @@ bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
 }
 
 bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
-    return keycode == C_ESC || keycode == S_MIN || keycode == N_EQL;
+    return keycode == C_ESC || keycode == S_MIN || keycode == N_EQL || keycode == A_DEL;
 }
 
 uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_keycode) {
