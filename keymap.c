@@ -74,7 +74,8 @@ static bool home_mod(uint16_t keycode) {
 
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
-        case C_ESC: case S_MIN: case N_EQL: case A_DEL: return 200;
+        case S_MIN: case N_EQL: return 100;
+        case C_ESC: case A_DEL: return 200;
         default: return TAPPING_TERM;
     }
 }
@@ -85,11 +86,11 @@ uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
 }
 
 bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
-    return home_mod(keycode) || keycode == H_TAB;
+    return home_mod(keycode) || keycode == H_TAB || keycode == S_MIN || keycode == N_EQL;
 }
 
 bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
-    return keycode == C_ESC || keycode == S_MIN || keycode == N_EQL || keycode == A_DEL;
+    return keycode == C_ESC || keycode == A_DEL;
 }
 
 uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_keycode) {
