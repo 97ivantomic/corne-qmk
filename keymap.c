@@ -81,7 +81,7 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 
 uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
     if (keycode == S_MIN || keycode == N_EQL || keycode == C_ESC) return 0;
-    return keycode == A_DEL ? 100 : QUICK_TAP_TERM;
+    return QUICK_TAP_TERM;
 }
 
 bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
